@@ -16,7 +16,7 @@ export const createUrl = async (req, res) => {
     const snip = nanoid();
  
     const newUrl = new Url({
-      user: req.user.sub,
+      // user: req.user.sub,
       url,
       nano_id: snip,
     });
@@ -30,6 +30,7 @@ export const createUrl = async (req, res) => {
       data: savedUrl,
     });
   } catch (error) {
+    console.log(error);
     res.status(400).json({ success: false, message: error.message });
   }
 };

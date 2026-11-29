@@ -5,7 +5,7 @@ const router = express.Router();
 
 // router.post("/user");
 // router.get("/user/:id");
-router.post("/create", verify, createUrl);
+router.post("/create", createUrl);
 router.get("/get-urls", getUrls);
 router.get("/:nano_id", getUrl);
 router.patch("/:nano_id", updateUrl);
