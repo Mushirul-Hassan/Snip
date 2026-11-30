@@ -1,17 +1,25 @@
 import { useEffect, useState } from "react";
 import { createUrl } from "../apis/url";
+import axios from "axios";
 
 export default function Url() {
   const [url, setUrl] = useState("");
   const [shortUrl, setShortUrl] = useState("");
-  useEffect(() => {
-    async function fetchUser() {
-      const response = await fetch("/api/url/create");
-      const data = await response.json();
-      setUser(data);
-    }
-    fetchUser();
-  }, []);
+  // const urlPayload = {
+  //   url:"url"
+  // }
+  console.log;
+  async function postUrl() {
+    const data = {
+      url: url,
+    };
+    const response = await axios.post("http://localhost:3000/api/url/create",data);
+    console.log("response", response);
+    // const data = await response.json();
+    // console.log("json",data);
+    setShortUrl(response);
+  }
+
   return (
     <div>
       <div>
@@ -24,11 +32,12 @@ export default function Url() {
             onChange={(e) => setUrl(e.target.value)}
           ></input>
           <span>
-            <button onClick={setShortUrl}>Snip </button>
+            {/* <button onClick={(e) => postUrl(e.target.value)}>Snip </button> */}
+               <button onClick={postUrl}>Snip </button>
           </span>
         </div>
       </div>
-      <div>{shortUrl}</div>
+      <div></div>
     </div>
   );
 }
