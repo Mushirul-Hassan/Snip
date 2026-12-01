@@ -8,16 +8,16 @@ export default function Url() {
   // const urlPayload = {
   //   url:"url"
   // }
-  console.log;
+  // console.log;
   async function postUrl() {
     const data = {
       url: url,
     };
     const response = await axios.post("http://localhost:3000/api/url/create",data);
-    console.log("response", response);
+    console.log("response", response.data.nano_id);
     // const data = await response.json();
     // console.log("json",data);
-    setShortUrl(response);
+    setShortUrl(response.data.nano_id);
   }
 
   return (
@@ -37,7 +37,7 @@ export default function Url() {
           </span>
         </div>
       </div>
-      <div></div>
+      <div>{shortUrl}</div>
     </div>
   );
 }

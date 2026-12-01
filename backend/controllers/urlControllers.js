@@ -6,15 +6,15 @@ import { nanoid } from "nanoid";
 export const createUrl = async (req, res) => {
   try {
     const { url } = req.body;
-    console.log(req.body);
+    // console.log(req.body);
     if (!url) {
       return res
         .status(404)
         .json({ success: false, message: "URL is required" });
     }
-   
+
     const snip = nanoid();
- 
+
     const newUrl = new Url({
       // user: req.user.sub,
       url,
@@ -27,7 +27,8 @@ export const createUrl = async (req, res) => {
     res.status(201).json({
       success: true,
       message: "URL shortened successfully!",
-      data: savedUrl,
+      url: savedUrl.url,
+      nano_id: savedUrl.nano_id,
     });
   } catch (error) {
     console.log(error);
@@ -44,7 +45,7 @@ export const getUrls = async (req, res) => {
     const getUrls = await Url.find({})
       .limit(limit * 1)
       .skip((page - 1) * limit)
-      .sort({ createdAt : -1, click: -1 });
+      .sort({ createdAt: -1, click: -1 });
     res.status(200).json({
       success: true,
       message: "Sending all URLs",
