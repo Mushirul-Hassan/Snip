@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createUrl } from "../apis/url";
 import axios from "axios";
+// import { Links } from "react-router";
 
 export default function Url() {
   const [url, setUrl] = useState("");
@@ -9,11 +10,15 @@ export default function Url() {
   //   url:"url"
   // }
   // console.log;
+  const receivedUrl = `http://localhost:3000/api/url/${shortUrl}`;
   async function postUrl() {
     const data = {
       url: url,
     };
-    const response = await axios.post("http://localhost:3000/api/url/create",data);
+    const response = await axios.post(
+      "http://localhost:3000/api/url/create",
+      data,
+    );
     console.log("response", response.data.nano_id);
     // const data = await response.json();
     // console.log("json",data);
@@ -33,11 +38,13 @@ export default function Url() {
           ></input>
           <span>
             {/* <button onClick={(e) => postUrl(e.target.value)}>Snip </button> */}
-               <button onClick={postUrl}>Snip </button>
+            <button onClick={postUrl}>Snip </button>
           </span>
         </div>
       </div>
-      <div>{shortUrl}</div>
+      <div>
+        {receivedUrl}
+      </div>
     </div>
   );
 }
