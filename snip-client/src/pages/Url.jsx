@@ -43,7 +43,7 @@ export default function Url() {
         </div>
       </div>
       <div>
-        {receivedUrl}
+        <a href={receivedUrl}>{receivedUrl}</a>
       </div>
     </div>
   );
