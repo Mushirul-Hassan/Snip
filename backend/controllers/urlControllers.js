@@ -13,7 +13,7 @@ export const createUrl = async (req, res) => {
         .json({ success: false, message: "URL is required" });
     }
 
-    const snip = nanoid();
+    const snip = nanoid(5);
 
     const newUrl = new Url({
       // user: req.user.sub,
