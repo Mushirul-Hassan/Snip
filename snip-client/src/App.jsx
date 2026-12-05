@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Url from './pages/Url'
+import Url from './pages/url'
 import './App.css'
 
 function App() {
