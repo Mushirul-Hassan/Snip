@@ -1,17 +1,22 @@
-import { useState } from 'react'
-import Url from './pages/url'
-import Register from './pages/Register'
-import './App.css'
+import { useState } from "react";
+import { BrowserRouter, Link, Route, Routes } from "react-router";
+import Url from "./pages/url";
+import Register from "./pages/Register";
+import "./App.css";
 
 function App() {
-
-
   return (
     <>
-    <Url/>
-    <Register/>
+      <BrowserRouter>
+        <Routes>
+             <Route path="/" element={<Url />} />
+          <Route path="/url" element={<Url />} />
+
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </BrowserRouter>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
