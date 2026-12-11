@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+
 export default function Register() {
   const[name,setName] = useState("");
   const[email,setEmail] = useState("");
@@ -17,10 +18,10 @@ export default function Register() {
         "http://localhost:3000/api/auth/sign-up",
         data,
       );
-      console.log("response", response.data.nano_id);
+      console.log("response", response.data);
       // const data = await response.json();
       // console.log("json",data);
-      setRegister(response.data.nano_id);
+      setRegister(response.data);
     }
   
   return (
